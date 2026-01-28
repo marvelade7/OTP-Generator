@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-200">
+    <div
+        class="border-0 shadow-md w-[90%] rounded-[10px] bg-white md:max-w-[600px] text-center mx-auto md:mt-40 mt-20 py-5 d-flex flex-column">
+        <h3 class="text-center mt-5 md:text-[1.5em] text-[1.3em] font-semibold">Generate Your OTP</h3>
+        <div class="text-center">
+            <section id="section" class="flex flex-wrap md:gap-3 gap-2 items-center justify-center ">
+
+            </section>
+            <button
+                class="border bg-black text-white font-semibold md:text-[1.1em] text-[1em] my-5 md:py-2 py-2 md:px-5 px-3 rounded-[7px] w-[50%] hover:opacity-[.8] cursor-pointer active:opacity-[.6] duration-200"
+                onclick="generateNumber()">Generate OTP</button>
+        </div>
+    </div>
+</body>
+<script>
+    function generateNumber() {
+        // console.log(Math.floor(Math.random() * (9 - 0 + 1)) + 0);
+        const section = document.getElementById('section');
+        section.innerHTML = ''
+
+        for (let i = 0; i < 5; i++) {
+            section.innerHTML += `<div class='border border-2 md:py-2 py-1 md:px-5 px-3 rounded-[7px] bg-gray-100 
+            mt-5 text-[1.3em] '>${Math.floor(Math.random() * (9 - 0 + 1) + 0)}</div>`
+        }
+
+    }
+</script>
+
+</html>
